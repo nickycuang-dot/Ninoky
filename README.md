@@ -1,0 +1,2 @@
+# Ninoky
+stok barang
