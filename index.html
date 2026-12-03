@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockTrack — Manajemen Stok</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">S</div><div><strong>StockTrack</strong><small>Inventory management</small></div></div>
+      <div class="side-label">MENU UTAMA</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="inventory"><span>▤</span> Data Barang</button>
+        <button class="nav-link" data-page="transactions"><span>⇄</span> Stok Masuk / Keluar</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Laporan</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="profile-avatar">ST</div><div><strong>Administrator</strong><small>Pengelola inventaris</small></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        <div><div class="eyebrow">INVENTORY SYSTEM</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="today" id="today"></span><button class="primary-btn" id="quickAdd">＋ Tambah Barang</button></div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="welcome"><div><h2>Ringkasan inventaris</h2><p>Pantau kondisi stok barang Anda hari ini.</p></div><span class="live-pill"><i></i> Data tersimpan di perangkat ini</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total jenis barang</span><span class="stat-icon purple">▤</span></div><strong id="totalProducts">0</strong><small>Jumlah SKU terdaftar</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total unit stok</span><span class="stat-icon blue">▦</span></div><strong id="totalUnits">0</strong><small>Akumulasi seluruh kuantitas</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Stok menipis</span><span class="stat-icon orange">⚠</span></div><strong id="lowStock">0</strong><small>Barang pada batas minimum</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Stok habis</span><span class="stat-icon red">!</span></div><strong id="outStock">0</strong><small>Perlu segera ditindaklanjuti</small></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Barang perlu diperhatikan</h3><p>Stok sama dengan atau di bawah batas minimum</p></div><button class="text-btn" data-go="inventory">Lihat semua →</button></div><div class="table-wrap"><table><thead><tr><th>BARANG</th><th>KATEGORI</th><th>STOK</th><th>STATUS</th></tr></thead><tbody id="alertTable"></tbody></table></div></section>
+          <section class="panel activity-panel"><div class="panel-heading"><div><h3>Aktivitas terbaru</h3><p>Transaksi stok terakhir</p></div><button class="text-btn" data-go="transactions">Lihat semua →</button></div><div id="recentActivity" class="activity-list"></div></section>
+        </div>
+        <section class="panel tips"><div class="tip-icon">✦</div><div><strong>Tips pengelolaan stok</strong><p>Atur batas minimum pada setiap barang agar StockTrack dapat menandai barang yang perlu diisi ulang.</p></div></section>
+      </section>
+
+      <section class="page" id="inventoryPage">
+        <div class="section-toolbar"><div><h2>Data Barang</h2><p>Kelola daftar barang dan jumlah persediaan.</p></div><button class="primary-btn" id="addProduct">＋ Tambah Barang</button></div>
+        <div class="filter-row"><div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Cari nama atau kode barang..."></div><select id="categoryFilter"><option value="">Semua kategori</option></select><select id="statusFilter"><option value="">Semua status</option><option value="available">Tersedia</option><option value="low">Menipis</option><option value="out">Habis</option></select></div>
+        <section class="panel"><div class="table-wrap"><table><thead><tr><th>KODE</th><th>NAMA BARANG</th><th>KATEGORI</th><th>STOK</th><th>MINIMUM</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="inventoryTable"></tbody></table></div><div class="table-footer" id="inventoryCount">0 barang</div></section>
+      </section>
+
+      <section class="page" id="transactionsPage">
+        <div class="section-toolbar"><div><h2>Stok Masuk / Keluar</h2><p>Catat setiap perubahan persediaan barang.</p></div></div>
+        <section class="panel transaction-form"><h3>Catat transaksi baru</h3><form id="transactionForm" class="form-grid"><label>Barang<select id="transactionProduct" required></select></label><label>Jenis transaksi<select id="transactionType"><option value="in">Stok masuk</option><option value="out">Stok keluar</option></select></label><label>Jumlah<input id="transactionQty" type="number" min="1" step="1" placeholder="Contoh: 10" required></label><label>Catatan<input id="transactionNote" placeholder="Opsional"></label><div class="form-actions"><button class="primary-btn" type="submit">Simpan Transaksi</button></div></form></section>
+        <section class="panel"><div class="panel-heading"><div><h3>Riwayat transaksi</h3><p>Semua aktivitas stok masuk dan keluar</p></div></div><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>BARANG</th><th>JENIS</th><th>JUMLAH</th><th>CATATAN</th></tr></thead><tbody id="transactionTable"></tbody></table></div></section>
+      </section>
+
+      <section class="page" id="reportsPage">
+        <div class="section-toolbar"><div><h2>Laporan Inventaris</h2><p>Ringkasan nilai dan pergerakan stok barang.</p></div><button class="secondary-btn" id="exportCsv">↓ Ekspor CSV</button></div>
+        <div class="stats-grid report-stats"><article class="stat-card"><div class="stat-top"><span>Total jenis barang</span><span class="stat-icon purple">▤</span></div><strong id="reportProducts">0</strong></article><article class="stat-card"><div class="stat-top"><span>Total unit stok</span><span class="stat-icon blue">▦</span></div><strong id="reportUnits">0</strong></article><article class="stat-card"><div class="stat-top"><span>Transaksi masuk</span><span class="stat-icon green">↙</span></div><strong id="reportIn">0</strong></article><article class="stat-card"><div class="stat-top"><span>Transaksi keluar</span><span class="stat-icon orange">↗</span></div><strong id="reportOut">0</strong></article></div>
+        <section class="panel"><div class="panel-heading"><div><h3>Ringkasan stok per kategori</h3><p>Jumlah unit berdasarkan kategori barang</p></div></div><div id="categoryReport" class="category-report"></div></section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal"><div class="modal-heading"><div><h2 id="modalTitle">Tambah Barang</h2><p>Lengkapi informasi barang di bawah ini.</p></div><button class="close-btn" id="closeModal">×</button></div>
+      <form id="productForm"><input type="hidden" id="editId"><div class="form-grid"><label>Kode barang<input id="productCode" placeholder="Contoh: BRG001" required></label><label>Nama barang<input id="productName" placeholder="Nama barang" required></label><label>Kategori<input id="productCategory" placeholder="Contoh: Elektronik" list="categoryOptions" required><datalist id="categoryOptions"><option>Elektronik</option><option>Peralatan Kantor</option><option>ATK</option><option>Perlengkapan</option></datalist></label><label>Jumlah stok<input id="productStock" type="number" min="0" step="1" value="0" required></label><label>Batas minimum stok<input id="productMinimum" type="number" min="0" step="1" value="5" required></label><label>Harga satuan (Rp)<input id="productPrice" type="number" min="0" step="1" placeholder="Opsional"></label></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Batal</button><button type="submit" class="primary-btn">Simpan Barang</button></div></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
